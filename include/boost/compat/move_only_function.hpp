@@ -5,13 +5,22 @@
 // Distributed under the Boost Software License, Version 1.0.
 // https://www.boost.org/LICENSE_1_0.txt
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_COMPAT_INTERFACE_UNIT)
+
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.compat;
+#endif
+
+#else
+
+#include <boost/compat/detail/config.hpp>
 #include <boost/compat/invoke.hpp>
 #include <boost/compat/type_traits.hpp>
 #include <boost/assert.hpp>
 
-#include <cstddef>
-#include <initializer_list>
-#include <type_traits>
+#include <boost/config/std/cstddef.hpp>
+#include <boost/config/std/initializer_list.hpp>
+#include <boost/config/std/type_traits.hpp>
 
 #include <boost/config/workaround.hpp>
 
@@ -24,10 +33,10 @@
 namespace boost {
 namespace compat {
 
-template<class... S>
+BOOST_COMPAT_MODULE_EXPORT template<class... S>
 class move_only_function;
 
-template< class T >
+BOOST_COMPAT_MODULE_EXPORT template< class T >
 struct in_place_type_t { explicit in_place_type_t() = default; };
 
 namespace detail
@@ -1973,5 +1982,7 @@ public:
 #if BOOST_WORKAROUND(BOOST_GCC, >= 6 * 10000)
 #   pragma GCC diagnostic pop
 #endif
+
+#endif // BOOST_USE_MODULES
 
 #endif // #ifndef BOOST_COMPAT_MOVE_ONLY_FUNCTION_HPP_INCLUDED

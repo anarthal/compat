@@ -8,7 +8,6 @@
 // See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt
 
-#include <boost/compat/detail/config.hpp>
 
 #if defined(BOOST_USE_MODULES) && !defined(BOOST_COMPAT_INTERFACE_UNIT)
 
@@ -18,6 +17,7 @@ import boost.compat;
 
 #else
 
+#include <boost/compat/detail/config.hpp>
 #include <boost/config/std/cstddef.hpp>
 
 #if defined(_MSC_VER) || defined(__GNUC__)

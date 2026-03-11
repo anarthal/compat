@@ -26,3 +26,5 @@ import std;
 #include <boost/compat/to_array.hpp>
 #include <boost/compat/latch.hpp>
 #include <boost/compat/shared_lock.hpp>
+#include <boost/compat/to_underlying.hpp>
+#include <boost/compat/move_only_function.hpp>

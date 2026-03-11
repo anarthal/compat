@@ -6,7 +6,6 @@
 // Distributed under the Boost Software License, Version 1.0.
 // https://www.boost.org/LICENSE_1_0.txt
 
-#include <boost/compat/detail/config.hpp>
 
 #if defined(BOOST_USE_MODULES) && !defined(BOOST_COMPAT_INTERFACE_UNIT)
 
@@ -16,6 +15,7 @@ import boost.compat;
 
 #else
 
+#include <boost/compat/detail/config.hpp>
 #include <boost/config/std/type_traits.hpp>
 
 namespace boost {
