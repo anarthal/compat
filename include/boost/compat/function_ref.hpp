@@ -5,6 +5,16 @@
 // Distributed under the Boost Software License, Version 1.0.
 // https://www.boost.org/LICENSE_1_0.txt
 
+#include <boost/compat/detail/config.hpp>
+
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_COMPAT_INTERFACE_UNIT)
+
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.compat;
+#endif
+
+#else
+
 #include <boost/compat/invoke.hpp>
 #include <boost/compat/type_traits.hpp>
 
@@ -18,12 +28,12 @@
 namespace boost {
 namespace compat {
 
-template <class... S>
+BOOST_COMPAT_MODULE_EXPORT template <class... S>
 struct function_ref;
 
 #if defined(BOOST_COMPAT_HAS_AUTO_NTTP)
 
-template <auto V>
+BOOST_COMPAT_MODULE_EXPORT template <auto V>
 struct nontype_t {
   explicit nontype_t() = default;
 };
@@ -310,5 +320,7 @@ public:
 
 } // namespace compat
 } // namespace boost
+
+#endif // BOOST_USE_MODULES
 
 #endif // #ifndef BOOST_COMPAT_FUNCTION_REF_HPP_INCLUDED

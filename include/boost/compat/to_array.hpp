@@ -5,6 +5,16 @@
 // Distributed under the Boost Software License, Version 1.0.
 // https://www.boost.org/LICENSE_1_0.txt
 
+#include <boost/compat/detail/config.hpp>
+
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_COMPAT_INTERFACE_UNIT)
+
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.compat;
+#endif
+
+#else
+
 #include <boost/compat/integer_sequence.hpp>
 #include <boost/compat/type_traits.hpp>
 
@@ -32,7 +42,7 @@ constexpr std::array<remove_cv_t<T>, N> to_array_rvalue(T (&&a)[N], index_sequen
 
 }  // namespace detail
 
-template <class T, std::size_t N>
+BOOST_COMPAT_MODULE_EXPORT template <class T, std::size_t N>
 constexpr std::array<remove_cv_t<T>, N> to_array(T (&a)[N])
 {
     static_assert(
@@ -43,7 +53,7 @@ constexpr std::array<remove_cv_t<T>, N> to_array(T (&a)[N])
     return detail::to_array_lvalue(a, make_index_sequence<N>{});
 }
 
-template <class T, std::size_t N>
+BOOST_COMPAT_MODULE_EXPORT template <class T, std::size_t N>
 constexpr std::array<remove_cv_t<T>, N> to_array(T (&&a)[N])
 {
     static_assert(
@@ -56,5 +66,7 @@ constexpr std::array<remove_cv_t<T>, N> to_array(T (&&a)[N])
 
 }  // namespace compat
 }  // namespace boost
+
+#endif // BOOST_USE_MODULES
 
 #endif  // BOOST_COMPAT_TO_ARRAY_HPP_INCLUDED

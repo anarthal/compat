@@ -8,6 +8,16 @@
 // See accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt
 
+#include <boost/compat/detail/config.hpp>
+
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_COMPAT_INTERFACE_UNIT)
+
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.compat;
+#endif
+
+#else
+
 #include <boost/config/std/cstddef.hpp>
 
 #if defined(_MSC_VER) || defined(__GNUC__)
@@ -27,13 +37,13 @@ namespace compat
 {
 
 // integer_sequence
-template<class T, T... I> struct integer_sequence
+BOOST_COMPAT_MODULE_EXPORT template<class T, T... I> struct integer_sequence
 {
 };
 
 #if defined(BOOST_COMPAT_HAS_MAKE_INTEGER_SEQ)
 
-template<class T, T N> using make_integer_sequence = __make_integer_seq<integer_sequence, T, N>;
+BOOST_COMPAT_MODULE_EXPORT template<class T, T N> using make_integer_sequence = __make_integer_seq<integer_sequence, T, N>;
 
 #else
 
@@ -97,18 +107,18 @@ template<class T, T N> struct make_integer_sequence_impl: iseq_if_c<N == 0, iseq
 } // namespace detail
 
 // make_integer_sequence
-template<class T, T N> using make_integer_sequence = typename detail::make_integer_sequence_impl<T, N>::type;
+BOOST_COMPAT_MODULE_EXPORT template<class T, T N> using make_integer_sequence = typename detail::make_integer_sequence_impl<T, N>::type;
 
 #endif // defined(BOOST_COMPAT_HAS_MAKE_INTEGER_SEQ)
 
 // index_sequence
-template<std::size_t... I> using index_sequence = integer_sequence<std::size_t, I...>;
+BOOST_COMPAT_MODULE_EXPORT template<std::size_t... I> using index_sequence = integer_sequence<std::size_t, I...>;
 
 // make_index_sequence
-template<std::size_t N> using make_index_sequence = make_integer_sequence<std::size_t, N>;
+BOOST_COMPAT_MODULE_EXPORT template<std::size_t N> using make_index_sequence = make_integer_sequence<std::size_t, N>;
 
 // index_sequence_for
-template<class... T> using index_sequence_for = make_integer_sequence<std::size_t, sizeof...(T)>;
+BOOST_COMPAT_MODULE_EXPORT template<class... T> using index_sequence_for = make_integer_sequence<std::size_t, sizeof...(T)>;
 
 } // namespace compat
 } // namespace boost
@@ -116,5 +126,7 @@ template<class... T> using index_sequence_for = make_integer_sequence<std::size_
 #if defined(_MSC_VER) || defined(__GNUC__)
 # pragma pop_macro( "I" )
 #endif
+
+#endif // BOOST_USE_MODULES
 
 #endif // #ifndef BOOST_COMPAT_INTEGER_SEQUENCE_HPP_INCLUDED

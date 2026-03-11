@@ -7,19 +7,32 @@ cmake_minimum_required(VERSION 3.8...3.20)
 
 project(boost_compat VERSION "${BOOST_SUPERPROJECT_VERSION}" LANGUAGES CXX)
 
-add_library(boost_compat INTERFACE)
+if (BOOST_USE_MODULES)
+  add_library(boost_compat STATIC)
+  target_sources(boost_compat PUBLIC FILE_SET CXX_MODULES BASE_DIRS modules FILES modules/boost_compat.cppm)
+  set(__scope PUBLIC)
+
+  target_compile_features(boost_compat PUBLIC cxx_std_23)
+  set_target_properties(boost_compat PROPERTIES CXX_MODULE_STD 1)
+  target_compile_definitions(boost_compat PUBLIC BOOST_USE_MODULES)
+
+else()
+  add_library(boost_compat INTERFACE)
+  target_compile_features(boost_compat INTERFACE cxx_std_11)
+  set(__scope INTERFACE)
+endif()
+
 add_library(Boost::compat ALIAS boost_compat)
 
-target_include_directories(boost_compat INTERFACE include)
+target_include_directories(boost_compat ${__scope} include)
 
 target_link_libraries(boost_compat
-  INTERFACE
+  ${__scope}
     Boost::assert
     Boost::config
     Boost::throw_exception
 )
 
-target_compile_features(boost_compat INTERFACE cxx_std_11)
 
 if(BUILD_TESTING AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/test/CMakeLists.txt")
 

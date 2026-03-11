@@ -5,6 +5,16 @@
 // Distributed under the Boost Software License, Version 1.0.
 // https://www.boost.org/LICENSE_1_0.txt
 
+#include <boost/compat/detail/config.hpp>
+
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_COMPAT_INTERFACE_UNIT)
+
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.compat;
+#endif
+
+#else
+
 #include <boost/compat/invoke.hpp>
 #include <boost/compat/type_traits.hpp>
 #include <boost/compat/integer_sequence.hpp>
@@ -61,12 +71,14 @@ public:
 
 } // namespace detail
 
-template<class F, class... A> constexpr auto bind_front( F&& f, A&&... a ) -> detail::bind_front_< decay_t<F>, decay_t<A>... >
+BOOST_COMPAT_MODULE_EXPORT template<class F, class... A> constexpr auto bind_front( F&& f, A&&... a ) -> detail::bind_front_< decay_t<F>, decay_t<A>... >
 {
     return { std::forward<F>(f), std::forward<A>(a)... };
 }
 
 } // namespace compat
 } // namespace boost
+
+#endif // BOOST_USE_MODULES
 
 #endif // BOOST_COMPAT_BIND_FRONT_HPP_INCLUDED

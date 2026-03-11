@@ -5,6 +5,16 @@
 // Distributed under the Boost Software License, Version 1.0.
 // https://www.boost.org/LICENSE_1_0.txt
 
+#include <boost/compat/detail/config.hpp>
+
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_COMPAT_INTERFACE_UNIT)
+
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.compat;
+#endif
+
+#else
+
 #include <boost/compat/detail/throw_system_error.hpp>
 
 #include <boost/config/std/memory.hpp> // std::addressof
@@ -14,10 +24,10 @@
 namespace boost {
 namespace compat {
 
-template <class Mutex>
+BOOST_COMPAT_MODULE_EXPORT template <class Mutex>
 class shared_lock;
 
-template <class Mutex>
+BOOST_COMPAT_MODULE_EXPORT template <class Mutex>
 void swap( shared_lock<Mutex>& x, shared_lock<Mutex>& y ) noexcept;
 
 template <class Mutex>
@@ -127,5 +137,7 @@ void swap( shared_lock<Mutex>& x, shared_lock<Mutex>& y ) noexcept {
 
 } // namespace compat
 } // namespace boost
+
+#endif // BOOST_USE_MODULES
 
 #endif // BOOST_COMPAT_SHARED_LOCK_HPP_INCLUDED

@@ -5,6 +5,16 @@
 // Distributed under the Boost Software License, Version 1.0.
 // https://www.boost.org/LICENSE_1_0.txt
 
+#include <boost/compat/detail/config.hpp>
+
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_COMPAT_INTERFACE_UNIT)
+
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.compat;
+#endif
+
+#else
+
 #include <boost/compat/type_traits.hpp>
 #include <boost/compat/detail/returns.hpp>
 #include <boost/config/std/functional.hpp>
@@ -60,13 +70,13 @@ template<class M, class T> struct _md
 
 } // namespace detail
 
-template<class M, class T, class En = enable_if_t< std::is_function<M>::value > >
+BOOST_COMPAT_MODULE_EXPORT template<class M, class T, class En = enable_if_t< std::is_function<M>::value > >
 constexpr auto mem_fn( M T::* pm ) noexcept -> detail::_mfn<M, T>
 {
     return detail::_mfn<M, T>{ pm };
 }
 
-template<class M, class T, class = void, class En = enable_if_t< !std::is_function<M>::value > >
+BOOST_COMPAT_MODULE_EXPORT template<class M, class T, class = void, class En = enable_if_t< !std::is_function<M>::value > >
 constexpr auto mem_fn( M T::* pm ) noexcept -> detail::_md<M, T>
 {
     return detail::_md<M, T>{ pm };
@@ -74,5 +84,7 @@ constexpr auto mem_fn( M T::* pm ) noexcept -> detail::_md<M, T>
 
 } // namespace compat
 } // namespace boost
+
+#endif // BOOST_USE_MODULES
 
 #endif // BOOST_COMPAT_MEM_FN_HPP_INCLUDED
