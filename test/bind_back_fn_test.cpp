@@ -8,7 +8,7 @@
 
 #include <boost/compat/bind_back.hpp>
 #include <boost/core/lightweight_test.hpp>
-#include <memory>
+#include <boost/config/std/memory.hpp>
 
 int f0()
 {

@@ -8,7 +8,7 @@
 
 #include <boost/compat/invoke.hpp>
 #include <boost/core/lightweight_test.hpp>
-#include <functional>
+#include <boost/config/std/functional.hpp>
 
 struct X
 {

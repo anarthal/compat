@@ -7,9 +7,9 @@
 
 #include <boost/compat/detail/throw_system_error.hpp>
 
-#include <memory> // std::addressof
-#include <mutex> // std::defer_lock_t
-#include <system_error> // std::errc
+#include <boost/config/std/memory.hpp> // std::addressof
+#include <boost/config/std/mutex.hpp> // std::defer_lock_t
+#include <boost/config/std/system_error.hpp> // std::errc
 
 namespace boost {
 namespace compat {

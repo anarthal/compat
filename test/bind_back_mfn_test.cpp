@@ -8,8 +8,8 @@
 
 #include <boost/compat/bind_back.hpp>
 #include <boost/core/lightweight_test.hpp>
-#include <functional>
-#include <memory>
+#include <boost/config/std/functional.hpp>
+#include <boost/config/std/memory.hpp>
 
 struct X
 {

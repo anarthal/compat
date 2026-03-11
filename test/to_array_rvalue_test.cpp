@@ -8,10 +8,10 @@
 #include <boost/config/workaround.hpp>
 #include <boost/config/pragma_message.hpp>
 
-#include <array>
-#include <memory>
-#include <utility>
-#include <vector>
+#include <boost/config/std/array.hpp>
+#include <boost/config/std/memory.hpp>
+#include <boost/config/std/utility.hpp>
+#include <boost/config/std/vector.hpp>
 
 #if defined(BOOST_MSVC) && BOOST_MSVC < 1910
 

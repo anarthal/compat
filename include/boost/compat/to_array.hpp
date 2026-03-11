@@ -8,10 +8,10 @@
 #include <boost/compat/integer_sequence.hpp>
 #include <boost/compat/type_traits.hpp>
 
-#include <array>
-#include <cstddef>
-#include <type_traits>
-#include <utility>
+#include <boost/config/std/array.hpp>
+#include <boost/config/std/cstddef.hpp>
+#include <boost/config/std/type_traits.hpp>
+#include <boost/config/std/utility.hpp>
 
 namespace boost {
 namespace compat {

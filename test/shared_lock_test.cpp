@@ -16,13 +16,13 @@
 #include <boost/throw_exception.hpp>
 #include <boost/config.hpp>
 
-#include <atomic>
-#include <memory>
-#include <mutex>
-#include <thread>
-#include <type_traits>
-#include <stdexcept>
-#include <cstdio>
+#include <boost/config/std/atomic.hpp>
+#include <boost/config/std/memory.hpp>
+#include <boost/config/std/mutex.hpp>
+#include <boost/config/std/thread.hpp>
+#include <boost/config/std/type_traits.hpp>
+#include <boost/config/std/stdexcept.hpp>
+#include <boost/config/std/cstdio.hpp>
 
 #define STATIC_ASSERT( ... ) static_assert( __VA_ARGS__, #__VA_ARGS__ )
 

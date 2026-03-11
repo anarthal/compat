@@ -4,7 +4,7 @@
 
 #include <boost/compat/mem_fn.hpp>
 #include <boost/core/lightweight_test.hpp>
-#include <functional>
+#include <boost/config/std/functional.hpp>
 
 struct X
 {

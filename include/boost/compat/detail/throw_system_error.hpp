@@ -7,7 +7,7 @@
 
 #include <boost/throw_exception.hpp>
 #include <boost/config.hpp>
-#include <system_error>
+#include <boost/config/std/system_error.hpp>
 
 namespace boost {
 namespace compat {

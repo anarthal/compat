@@ -5,8 +5,8 @@
 #include <boost/compat/to_array.hpp>
 #include <boost/core/lightweight_test.hpp>
 
-#include <array>
-#include <vector>
+#include <boost/config/std/array.hpp>
+#include <boost/config/std/vector.hpp>
 
 namespace compat = boost::compat;
 

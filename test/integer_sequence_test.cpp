@@ -4,8 +4,8 @@
 
 #include <boost/compat/integer_sequence.hpp>
 #include <boost/core/lightweight_test_trait.hpp>
-#include <type_traits>
-#include <cstddef>
+#include <boost/config/std/type_traits.hpp>
+#include <boost/config/std/cstddef.hpp>
 
 int main()
 {

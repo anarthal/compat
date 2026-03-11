@@ -9,8 +9,8 @@
 #include <boost/core/ignore_unused.hpp>
 #include <boost/core/lightweight_test.hpp>
 
-#include <thread>
-#include <vector>
+#include <boost/config/std/thread.hpp>
+#include <boost/config/std/vector.hpp>
 
 struct exception {};
 

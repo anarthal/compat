@@ -8,8 +8,8 @@
 #include <boost/compat/invoke.hpp>
 #include <boost/compat/type_traits.hpp>
 
-#include <type_traits>
-#include <utility>
+#include <boost/config/std/type_traits.hpp>
+#include <boost/config/std/utility.hpp>
 
 #if defined(__cpp_nontype_template_parameter_auto) && __cpp_nontype_template_parameter_auto >= 201606L
 #define BOOST_COMPAT_HAS_AUTO_NTTP

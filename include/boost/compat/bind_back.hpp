@@ -11,8 +11,8 @@
 #include <boost/compat/detail/returns.hpp>
 #include <boost/config.hpp>
 #include <boost/config/workaround.hpp>
-#include <tuple>
-#include <utility>
+#include <boost/config/std/tuple.hpp>
+#include <boost/config/std/utility.hpp>
 
 namespace boost {
 namespace compat {

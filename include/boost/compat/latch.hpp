@@ -8,9 +8,9 @@
 
 #include <boost/assert.hpp>
 
-#include <climits>
-#include <condition_variable>
-#include <mutex>
+#include <boost/config/std/climits.hpp>
+#include <boost/config/std/condition_variable.hpp>
+#include <boost/config/std/mutex.hpp>
 
 namespace boost
 {

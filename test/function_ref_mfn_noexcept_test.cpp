@@ -17,8 +17,8 @@ int main() {}
 #include <boost/core/lightweight_test.hpp>
 #include <boost/core/lightweight_test_trait.hpp>
 
-#include <memory>
-#include <type_traits>
+#include <boost/config/std/memory.hpp>
+#include <boost/config/std/type_traits.hpp>
 
 struct F1 {
   std::unique_ptr<int> p_;
