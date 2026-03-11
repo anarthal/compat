@@ -13,10 +13,10 @@
 #include <boost/core/lightweight_test.hpp>
 #include <boost/core/lightweight_test_trait.hpp>
 
-#include <array>
-#include <cstdint>
-#include <memory>
-#include <type_traits>
+#include <boost/config/std/array.hpp>
+#include <boost/config/std/cstdint.hpp>
+#include <boost/config/std/memory.hpp>
+#include <boost/config/std/type_traits.hpp>
 
 #if BOOST_WORKAROUND(BOOST_GCC, >= 13 * 10000)
 #   pragma GCC diagnostic push

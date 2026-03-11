@@ -9,8 +9,8 @@
 #include <boost/compat/function_ref.hpp>
 #include <boost/core/lightweight_test.hpp>
 #include <boost/core/lightweight_test_trait.hpp>
-#include <memory>
-#include <type_traits>
+#include <boost/config/std/memory.hpp>
+#include <boost/config/std/type_traits.hpp>
 
 #if defined(__cpp_nontype_template_parameter_auto) && __cpp_nontype_template_parameter_auto >= 201606L
 

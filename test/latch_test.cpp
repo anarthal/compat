@@ -30,6 +30,9 @@ namespace {
 void test_max() { BOOST_TEST_EQ(boost::compat::latch::max(), (std::numeric_limits<std::ptrdiff_t>::max)()); }
 
 void test_constructor() {
+  // Once the library is built into the module, BOOST_ASSERT behavior can't
+  // be changed like with headers
+  #ifndef BOOST_USE_MODULES
   {
     auto const f = [] {
       boost::compat::latch l(-1);
@@ -37,6 +40,7 @@ void test_constructor() {
     };
     BOOST_TEST_THROWS(f(), exception);
   }
+  #endif
 
   {
     std::ptrdiff_t n = 0;

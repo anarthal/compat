@@ -5,7 +5,7 @@
 #include <boost/compat/to_underlying.hpp>
 #include <boost/core/lightweight_test.hpp>
 #include <boost/core/lightweight_test_trait.hpp>
-#include <cstdint>
+#include <boost/config/std/cstdint.hpp>
 
 enum unscoped
 {
