@@ -5,6 +5,7 @@
 #include <boost/compat/bind_back.hpp>
 #include <boost/config.hpp>
 #include <boost/config/pragma_message.hpp>
+#include <boost/config/std/utility.hpp>
 
 #if defined(BOOST_NO_CXX14_CONSTEXPR)
 

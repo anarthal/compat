@@ -8,7 +8,8 @@
 
 #include <boost/compat/function_ref.hpp>
 
-#if !defined(BOOST_COMPAT_HAS_AUTO_NTTP)
+// BOOST_COMPAT_HAS_AUTO_NTTP is not public
+#if !defined(BOOST_COMPAT_HAS_AUTO_NTTP) && !defined(BOOST_USE_MODULES)
 #include <boost/config/pragma_message.hpp>
 BOOST_PRAGMA_MESSAGE("no support for placeholder NTTPs detected, skipping this test")
 int main() {}

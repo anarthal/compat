@@ -11,6 +11,7 @@
 
 #include <boost/config/std/thread.hpp>
 #include <boost/config/std/vector.hpp>
+#include <boost/config/std/limits.hpp>
 
 struct exception {};
 
@@ -26,7 +27,7 @@ void assertion_failed(char const *expr, char const *function, char const *file,
 } // namespace boost
 
 namespace {
-void test_max() { BOOST_TEST_EQ(boost::compat::latch::max(), PTRDIFF_MAX); }
+void test_max() { BOOST_TEST_EQ(boost::compat::latch::max(), (std::numeric_limits<std::ptrdiff_t>::max)()); }
 
 void test_constructor() {
   {

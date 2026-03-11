@@ -35,7 +35,7 @@ namespace detail {
 #endif
 
 template<class F, class A, class... B, std::size_t... I>
-static constexpr auto invoke_bind_back_( F&& f, A&& a, index_sequence<I...>, B&&... b )
+inline constexpr auto invoke_bind_back_( F&& f, A&& a, index_sequence<I...>, B&&... b )
     BOOST_COMPAT_RETURNS( compat::invoke( std::forward<F>(f), std::forward<B>(b)..., std::get<I>( std::forward<A>(a) )... ) )
 
 #if BOOST_WORKAROUND(BOOST_MSVC, < 1910)
